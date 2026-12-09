@@ -44,6 +44,7 @@ public:
 
   void                open(int family);
   void                close();
+  void                close_for_shutdown();
 
   void                updated_network_config(int family);
 

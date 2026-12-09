@@ -132,6 +132,23 @@ UdpRouter::close() {
 }
 
 void
+UdpRouter::close_for_shutdown() {
+  close();
+
+  while (!m_connections.empty()) {
+    auto itr = m_connections.begin();
+
+    if (itr->second.failure == nullptr)
+      disconnect_unsafe(itr);
+    else
+      disconnect_failure_unsafe(itr, ECANCELED, 0);
+  }
+
+  m_write_queue.clear();
+  m_timeout_queue.clear();
+}
+
+void
 UdpRouter::updated_network_config(int family) {
   assert(m_thread == this_thread::thread());
 
