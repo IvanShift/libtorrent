@@ -19,6 +19,7 @@ namespace torrent {
 
 void resume_load_progress(download::Download download, const Object& object) LIBTORRENT_EXPORT;
 void resume_save_progress(download::Download download, Object& object) LIBTORRENT_EXPORT;
+bool resume_progress_unchanged(download::Download download, const Object& object) LIBTORRENT_EXPORT;
 void resume_clear_progress(download::Download download, Object& object) LIBTORRENT_EXPORT;
 
 bool resume_load_bitfield(download::Download download, const Object& object) LIBTORRENT_EXPORT;
