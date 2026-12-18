@@ -26,6 +26,7 @@
 #include "torrent/throttle.h"
 #include "torrent/data/file.h"
 #include "torrent/data/file_list.h"
+#include "torrent/data/file_manager.h"
 #include "torrent/download/choke_queue.h"
 #include "torrent/download_info.h"
 #include "torrent/ext/chrono.h"
@@ -34,6 +35,7 @@
 #include "torrent/peer/peer.h"
 #include "torrent/peer/peer_info.h"
 #include "torrent/runtime/network_config.h"
+#include "torrent/runtime/runtime.h"
 #include "torrent/runtime/socket_manager.h"
 #include "torrent/tracker/manager.h"
 #include "torrent/utils/functional.h"
@@ -230,7 +232,9 @@ void DownloadProtocol::start(int flags) {
   //
   // We should not need to clear chunks after hash checking the whole torrent as those chunk handle
   // references go to zero.
-  file_list()->close_all_files();
+  if (!(flags & runtime::download_start_keep_files) ||
+      manager->file_manager()->advise_random() != manager->file_manager()->advise_random_hashing())
+    file_list()->close_all_files();
 
   // If the FileList::open_no_create flag was not set, our new
   // behavior is to create all zero-length files with
